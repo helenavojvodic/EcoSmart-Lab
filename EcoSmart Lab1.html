@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periodni sistem i reciklaža</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Interaktivni periodni sistem</h1>
+
+    <div id="periodic-table">
+        <div class="element" data-element="Al">Al</div>
+        <div class="element" data-element="Fe">Fe</div>
+        <div class="element" data-element="Cu">Cu</div>
+        <!-- Dodaj više elemenata po želji -->
+    </div>
+
+    <!-- Popup za detalje -->
+    <div id="popup" class="hidden">
+        <span id="close">&times;</span>
+        <h2 id="el-name"></h2>
+        <img id="el-image" src="" alt="">
+        <p><strong>Od čega je napravljen:</strong> <span id="el-made"></span></p>
+        <p><strong>Reciklaža:</strong> <span id="el-recycling"></span></p>
+        <p><strong>Proizvodi od recikliranog materijala:</strong> <span id="el-products"></span></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
