@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interaktivni Periodni Sistem - Edukacija o Reciklaži</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  margin: 20px 0 10px;
+  color: #1a73e8;
+}
+
+h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  color: #1a73e8;
+}
+
+.education {
+  max-width: 900px;
+  margin: 20px auto;
+  background-color: #e8f0fe;
+  padding: 20px;
+  border-radius: 10px;
+  line-height: 1.6;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.periodic-table {
+  display: grid;
+  grid-template-columns: repeat(18, 60px);
+  gap: 5px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.element {
+  background-color: #dbeafe;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.element:hover {
+  transform: scale(1.15);
+  background-color: #93c5fd;
+  color: #fff;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.85);
+  padding-top: 50px;
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: auto;
+  padding: 25px;
+  border-radius: 12px;
+  width: 95%;
+  max-width: 700px;
+  text-align: left;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.close {
+  color: #aaa;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 32px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.close:hover {
+  color: #1a73e8;
+}
+
+#element-image, #recycle-animation {
+  width: 180px;
+  display: block;
+  margin: 15px auto;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+#recycle-animation {
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+#products {
+  list-style: disc;
+  padding-left: 20px;
+}
+
+.info-section {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #d1fae5;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.info-section h3 {
+  margin-top: 0;
+  color: #059669;
+}
+
+@media (max-width: 900px) {
+  .periodic-table {
+    grid-template-columns: repeat(9, 60px);
+  }
+}
+
+@media (max-width: 500px) {
+  .periodic-table {
+    grid-template-columns: repeat(5, 50px);
+  }
+  #element-image, #recycle-animation {
+    width: 120px;
+  }
+}
+</style>
+</head>
+<body>
+
+<h1>Interaktivni Periodni Sistem Elemenata</h1>
+
+<div class="education">
+  <h2>Zašto je reciklaža važna?</h2>
+  <p>Reciklaža metala i hemijskih elemenata smanjuje potrebu za vađenjem sirovina, štedi energiju i smanjuje zagađenje. Na našem interaktivnom periodnom sistemu možeš kliknuti na bilo koji element da saznaš da li se može reciklirati, koje proizvode od njega dobijamo i kako se proces reciklaže odvija.</p>
+  <div class="info-section">
+    <h3>Tipični proces reciklaže metala:</h3>
+    <ul>
+      <li>Sakupljanje i selekcija otpada</li>
+      <li>Topljenje i pročišćavanje</li>
+      <li>Formiranje novih proizvoda</li>
+      <li>Ponovno korišćenje u industriji ili potrošačkim proizvodima</li>
+    </ul>
+  </div>
+</div>
+
+<div class="periodic-table" id="periodic-table"></div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 id="element-name"></h2>
+    <p id="recyclable-status"></p>
+    <ul id="products"></ul>
+    <img id="element-image" src="" alt="Element slika">
+    <img id="recycle-animation" src="" alt="Reciklaža animacija">
+    <div class="info-section">
+      <h3>Kako se reciklira ovaj element?</h3>
+      <p id="element-recycle-info">Kliknite na element da saznate više o njegovoj reciklaži i upotrebi.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Podaci o elementima (prvih 20 sa edukativnim tekstom)
+const elementsData = {
+"H": {name:"Vodonik",recyclable:false,products:["Rakete","Hemikalije"],image:"https://via.placeholder.com/150?text=H",recycle_animation:"https://via.placeholder.com/150?text=Recycle",recycle_info:"Vodonik se obično ne reciklira zbog njegove lagane i gasovite prirode."},
+"He": {name:"Helijum",recyclable:false,products:["Baloni","Hlađenje"],image:"https://via.placeholder.com/150?text=He",recycle_animation:"https://via.placeholder.com/150?text=Recycle",recycle_info:"Helijum se skuplja iz prirodnog gasa, reciklaža je teška i retka."},
+"Li": {name:"Litijum",recyclable:true,products:["Baterije","Keramika"],image:"https://via.placeholder.com/150?text=Li",recycle_animation:"https://via.placeholder.com/150?text=Recycle",recycle_info:"Litijum iz baterija se može reciklirati topenjem i obradom elektrolita."},
+"Be": {name:"Berilijum",recyclable:false,products:["Aerospace","Alati"],image:"https://via.placeholder.com/150?text=Be",recycle_animation:"https://via.placeholder.com/150?text=Recycle",recycle_info:"Berilijum se retko reciklira zbog toksičnosti i specijalnih primena."},
+"B": {name:"Bor",recyclable:true,products:["Staklo","Detergenti"],image:"https://via.placeholder.com/150?text=B",recycle_animation:"https://via.placeholder.com/150?text=Recycle",recycle_info:"Bor se može reciklirati iz stakla i keramičkih materijala."},
+"C": {name:"Ugljenik",recyclable:true,products:["Grafit","Plastika"],image:"https://via.placeholder.com/150?text=C",recycle_animation:"https://via.placeholder.com/150?text=Recycle",recycle_info:"Ugljenik se reciklira kroz obradu grafita i organskih materijala."},
+"N": {name:"Azot",recyclable:false,products:["Gnojiva","Eksplozivi"],image:"https://via.placeholder.com/150?text=N",recycle_animation:"https://via.placeholder.com/150?text=Recycle",recycle_info:"Azot je gas i ne reciklira se u običnim procesima."},
+"O": {name:"Kiseonik",recyclable:false,products:["Industrija","Medicinska upotreba"],image:"https://via.placeholder.com/150?text=O",recycle_animation:"https://via.placeholder.com/150?text=Recycle",recycle_info:"Kiseonik se dobija iz vazduha, reciklaža nije potrebna."},
+"F": {name:"Fluor",recyclable:false,products:["Zubne paste","Teflon"],image:"https://via.placeholder.com/150?text=F",recycle_animation:"https://via.placeholder.com/150?text=Recycle",recycle_info:"Fluor se retko reciklira, jer je veoma reaktivan i toksičan."},
+"Ne": {name:"Neon",recyclable:false,products:["Rasveta","Reklame"],image:"https://via.placeholder.com/150?text=Ne",recycle_animation:"https://via.placeholder.com/150?text=Recycle",recycle_info:"Neon se koristi u lampama, ali gas se ne reciklira u standardnom procesu."}
+};
+
+// Redosled elemenata
+const elementOrder = ["H","He","Li","Be","B","C","N","O","F","Ne"];
+
+// Generisanje elemenata u tabeli
+const table = document.getElementById("periodic-table");
+elementOrder.forEach(sym=>{
+  const elData = elementsData[sym];
+  const el = document.createElement("div");
+  el.className = "element";
+  el.dataset.symbol = sym;
+  el.innerText = sym;
+  table.appendChild(el);
+});
+
+// Modal funkcionalnost
+const modal = document.getElementById("modal");
+const spanClose = document.querySelector(".close");
+document.querySelectorAll(".element").forEach(el=>{
+  el.addEventListener("click",()=>{
+    const sym = el.dataset.symbol;
+    const data = elementsData[sym];
+    document.getElementById("element-name").innerText = data.name;
+    document.getElementById("recyclable-status").innerText = data.recyclable ? "Može se reciklirati" : "Ne može se reciklirati";
+    const productsList = document.getElementById("products");
+    productsList.innerHTML = "";
+    data.products.forEach(p=>{
+      const li = document.createElement("li");
+      li.innerText = p;
+      productsList.appendChild(li);
+    });
+    document.getElementById("element-image").src = data.image;
+    document.getElementById("recycle-animation").src = data.recycle_animation;
+    document.getElementById("element-recycle-info").innerText = data.recycle_info;
+    modal.style.display="block";
+  });
+});
+
+spanClose.onclick=()=>{modal.style.display="none";}
+window.onclick=(event)=>{if(event.target==modal){modal.style.display="none";}}
+</script>
+
+</body>
+</html>
